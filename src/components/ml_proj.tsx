@@ -1,3 +1,5 @@
+import '../components/comp.css'
+
 function ml_pro(){
     return(
         <>

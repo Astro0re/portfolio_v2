@@ -1,3 +1,4 @@
+import '../components/comp.css'
 //import head_sec from "./header";
 //import info_sec from "./info";
 //import exp_sec from "./exp";
@@ -16,7 +17,7 @@ import '../components/comp.css'
 function nav_sec(){
     return(
         <>  
-            <div className='inline-block px-30'>
+            <div className='inline-block px-30 align-left'>
                 <ul>
                 <li className='inline-block px-5'><a>Home</a></li>
                 <li className='inline-block px-5'><a>About</a></li>

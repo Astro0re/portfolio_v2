@@ -1,3 +1,4 @@
+import '../components/comp.css'
 const skill = ['Python', 'R', 'HTML/CSS', 'Javascript', 'SQL']
 
 // skill button to throw in skill icon onto the page
@@ -19,7 +20,7 @@ function info_sec(){
                     <p>Here are some skills and technologies I've been working with:</p>
                     <ul>
                         <div>
-                            {skill.map(skill => <button onClick={skill_throw()}>{skill}</button>)}
+                            {skill.map(skill => <button onClick={skill_throw()} className="px-5">{skill}</button>)}
                         </div>
                     </ul>
                     <p>In my spare time I take on the challenges of the outdoors, partake in music and literature and stare at the sky...</p>

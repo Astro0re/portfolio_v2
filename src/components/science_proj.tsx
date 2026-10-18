@@ -1,4 +1,11 @@
+import '../components/comp.css'
 function sci_pro(){
+    porj = {
+        {
+        'name' : "Bio_code Repository",
+        'details' : " Code repository for biological functions"
+        }
+    }
     return(
         <>
             <div>

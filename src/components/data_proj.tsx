@@ -1,3 +1,5 @@
+import '../components/comp.css'
+
 import MpIMG from '../assets/proj_img/M_pox.jpeg'
 
 import HdIMG from '../assets/proj_img/Heart_D.jpeg'

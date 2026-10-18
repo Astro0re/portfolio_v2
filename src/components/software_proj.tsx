@@ -1,3 +1,4 @@
+import '../components/comp.css'
 function software_pro(){
     return(
         <>

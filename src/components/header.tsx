@@ -1,3 +1,4 @@
+import '../components/comp.css'
 //Shuffuling array of diffrent icons of interst and activities
 //Med sign, Code sign, Data sign, Design sign
 

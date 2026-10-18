@@ -1,4 +1,5 @@
 import { useState } from "react";
+import '../components/comp.css'
 
 const exp_loc = ['Remedage', 'Medical ART Center', 'Babcock University'];
 
@@ -48,7 +49,7 @@ function exp_sec(){
                     <ul>
                         {exp_loc.map(exp_loc => <button onClick={() =>{
                             console.log(exp_loc)
-                        }} id={exp_loc}>{exp_loc}</button>)}                        
+                        }} id={exp_loc} className="px-5">{exp_loc}</button>)}                        
                     </ul>
                 </div>
                 <div id="exp_out">
