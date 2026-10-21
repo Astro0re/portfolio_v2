@@ -1,27 +1,20 @@
 import '../components/comp.css'
-function sci_pro(){
-    const sci_proj = [
-        {
-        name : "Bio_code Repository",
-        details : " Code repository for biological functions"
-        }
-    ]
-    return(
-        <>
-            {sci_proj.forEach((pro) => {
-                const card = document.createElement('div');
 
-                const title = document.createElement("h2");
-                title.textContent = pro.name
+const scienceProjects = [
+    { name: 'Bio_code Repository', details: 'Code repository for biological functions' },
+]
 
-                const des = document.createElement("p");
-                title.textContent = pro.details
-
-                card.append(title,des)
-            })
-            };
-        </>
+function SciencePro(){
+    return (
+        <div>
+            {scienceProjects.map((project) => (
+                <div key={project.name}>
+                    <h2>{project.name}</h2>
+                    <p>{project.details}</p>
+                </div>
+            ))}
+        </div>
     )
-};
+}
 
-export default sci_pro;
+export default SciencePro

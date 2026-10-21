@@ -29,17 +29,9 @@ const exp = [{
         ]
     }]
 
-function exp_act(){
-    const clicked = document.querySelector('#exp_loc').nodeValue
-    console.log(clicked)
-
-   
-};
-
-//const ['SelectedExp' , 'setSelectedExp'] = useState(-1);
-
 function exp_sec(){
-    const [isClicked , setClicked] = useState(null)
+    // Keep the selected experience index in React state so each button controls the displayed entry.
+    const [selectedExp, setSelectedExp] = useState<number | null>(null)
     return(
         <>
             <div>
@@ -47,13 +39,31 @@ function exp_sec(){
                 <p>Here are some of the role's held along the years.</p>
                 <div>
                     <ul>
-                        {exp_loc.map(exp_loc => <button onClick={() =>{
-                            console.log(exp_loc)
-                        }} id={exp_loc} className="px-5">{exp_loc}</button>)}                        
+                        {exp_loc.map((location, index) => <button
+                            key={location}
+                            type="button"
+                            onClick={() => setSelectedExp(index)}
+                            id={location}
+                            className="px-5 m-2"
+                        >{location}</button>)}
                     </ul>
                 </div>
                 <div id="exp_out">
-                        
+                    {/* Show the entry selected by its matching button, including all supplied role and description text. */}
+                    {selectedExp !== null && (() => {
+                        const selected = exp[selectedExp]
+                        const roles = Array.isArray(selected.role) ? selected.role : [selected.role]
+                        const descriptions = Array.isArray(selected.des) ? selected.des : [selected.des]
+
+                        return (
+                            <div>
+                                <h2>{selected.name}</h2>
+                                {roles.map((role, index) => <h3 key={`${role}-${index}`}>{role}</h3>)}
+                                <p>{selected.time}</p>
+                                {descriptions.map((description, index) => <p key={`${selected.name}-description-${index}`}>{description}</p>)}
+                            </div>
+                        )
+                    })()}
                 </div>
             </div>
         </>

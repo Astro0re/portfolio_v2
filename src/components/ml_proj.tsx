@@ -1,45 +1,23 @@
 import '../components/comp.css'
 
 const models = [
-    {
-        mdl_name : "Embryo/Balstocyst Grading Model",
-        function : " ",
-        link : " "
-    },
-    {
-        mdl_name : "Lung Cancer/Disease Model",
-        function : " ",
-        link : " "
-    },
-    {
-        mdl_name : "Heart Attack Model",
-        function : " ",
-        link : " "
-    }
+    { name: 'Embryo/Balstocyst Grading Model', description: ' ', link: ' ' },
+    { name: 'Lung Cancer/Disease Model', description: ' ', link: ' ' },
+    { name: 'Heart Attack Model', description: ' ', link: ' ' },
 ]
 
-function ml_pro(){
-    return(
-        <>
-            {
-                models.forEach((mdl) => {
-                    const card = document.createElement("div");
-
-                    const title = document.createElement("h2");
-                    title.textContent = mdl.mdl_name;
-
-                    const des = document.createElement("p");
-                    des.textContent = mdl.function;
-
-                    const link = document.createElement("a");
-                    link.textContent = "Test Model";
-                    link.href = mdl.link;
-
-                    card.append(title,des,link)
-                })
-            }
-        </>
+function MlPro(){
+    return (
+        <div>
+            {models.map((model) => (
+                <div key={model.name}>
+                    <h2>{model.name}</h2>
+                    <p>{model.description}</p>
+                    <a href={model.link}>Test Model</a>
+                </div>
+            ))}
+        </div>
     )
-};
+}
 
-export default ml_pro;
+export default MlPro

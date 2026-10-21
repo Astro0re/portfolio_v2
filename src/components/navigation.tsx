@@ -27,7 +27,7 @@ function nav_sec(){
             </div>
             <div className='inline-block'>
                 
-                <a href="fesobioreofe@gmail.com"><img src={MailICON} alt="mail_icon" className='m-2 h-10 inline-block' /></a>
+                <a href="mailto:fesobioreofe@gmail.com"><img src={MailICON} alt="mail_icon" className='m-2 h-10 inline-block' /></a>
                 
                 <a href="https://www.linkedin.com/in/oreofeoluwa-fesobi-82382930b/"><img src={LinkICON} alt="link_icon" className='m-2 h-10 inline-block'/></a>
                 

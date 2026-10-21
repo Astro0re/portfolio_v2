@@ -8,7 +8,7 @@ function head_sec(){
             <div>
                     <h1>Hello, it's Ore</h1>
                     <p>Developer and scientist working closely with healthcare sectors, with the grand desire to bring about imporvments in any and all ways, while still making time for side quest along the way.</p>
-                    <button><a href="fesobioreofe@gmail.com">Get in Touch</a></button>    
+                    <button><a href="mailto:fesobioreofe@gmail.com">Get in Touch</a></button>    
             </div>
         </>
     )

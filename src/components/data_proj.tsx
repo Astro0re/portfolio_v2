@@ -1,52 +1,26 @@
 import '../components/comp.css'
-
 import MpIMG from '../assets/proj_img/M_pox.jpeg'
-
 import HdIMG from '../assets/proj_img/Heart_D.jpeg'
 
-const data_projects = [
+const dataProjects = [
+    { project: 'MPOX Analysis', img: MpIMG, description: 'Analysis on', tools: 'R' },
+    { project: 'Heart Attack Analysis', img: null, description: 'Analysis on', tools: 'Python' },
+    { project: 'Heart Diseases Analysis', img: HdIMG, description: 'Analysis on', tools: 'SQL' },
+]
 
-        {Project : 'MPOX Analysis' ,
-        img : {MpIMG},
-        Description : 'Analysis on ',
-        Tools : 'R'}
-        ,
-        {Project : 'Heart Attack Analysis' , 
-        img : {}, 
-        Description : 'Analysis on',
-        Tools : 'Python'
-        },
-        {Project : 'Heart Diseases Analysis' , 
-        img : {HdIMG},
-        Description : 'Analysis on',
-        Tools : 'SQL'
-        }
-];
-
-function data_pro(){
-    return(
-        <>
-            {
-                data_projects.forEach(element => {
-                    const card = document.createElement('div');
-
-                    const title = document.createElement("h2");
-                    title.textContent = element.Project;
-
-                    const image = document.createElement("img");
-                    image.alt = "Repository Image";
-
-                    const des = document.createElement("p");
-                    des.textContent = element.Description;
-
-                    const tool = document.createElement("button");
-                    tool.textContent = element.Tools;
-
-                    card.append(title,image,des,tool);
-                })
-                };
-        </>
+function DataPro(){
+    return (
+        <div>
+            {dataProjects.map((project) => (
+                <div key={project.project}>
+                    <h2>{project.project}</h2>
+                    {project.img && <img src={project.img} alt={`${project.project} project`} />}
+                    <p>{project.description}</p>
+                    <p>{project.tools}</p>
+                </div>
+            ))}
+        </div>
     )
-};
+}
 
-export default data_pro;
+export default DataPro
