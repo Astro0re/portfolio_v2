@@ -1,30 +1,25 @@
 import '../components/comp.css'
 function sci_pro(){
-    porj = {
+    const sci_proj = [
         {
-        'name' : "Bio_code Repository",
-        'details' : " Code repository for biological functions"
+        name : "Bio_code Repository",
+        details : " Code repository for biological functions"
         }
-    }
+    ]
     return(
         <>
-            <div>
-                <div>
-                    <h5>Cellular Division</h5>
-                </div>
-                <div>
-                    <h5>DNA Sequencing</h5>
-                </div>
-                <div>
-                    <h5>Phylogentic Tree</h5>
-                </div>
-                <div>
-                    <h5>Punnet Squares</h5>
-                </div>
-                <div>
-                    <h5>Sequence Allingment</h5>
-                </div>
-            </div>
+            {sci_proj.forEach((pro) => {
+                const card = document.createElement('div');
+
+                const title = document.createElement("h2");
+                title.textContent = pro.name
+
+                const des = document.createElement("p");
+                title.textContent = pro.details
+
+                card.append(title,des)
+            })
+            };
         </>
     )
 };
