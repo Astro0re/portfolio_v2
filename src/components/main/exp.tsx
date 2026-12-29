@@ -1,5 +1,4 @@
 import { useState } from "react";
-import '../components/comp.css'
 
 const exp_loc = ['Remedage', 'Medical ART Center', 'Babcock University'];
 
@@ -33,22 +32,24 @@ function exp_sec(){
     // Keep the selected experience index in React state so each button controls the displayed entry.
     const [selectedExp, setSelectedExp] = useState<number | null>(null)
     return(
-        <>
-            <div>
-                <h2>Experince</h2>
-                <p>Here are some of the role's held along the years.</p>
-                <div>
-                    <ul>
+        <section className="section section-grid" id="experience">
+            <div className="section-heading">
+                <p className="eyebrow">Experience</p>
+                <h2>Roles held</h2>
+                <p>Selected roles from the past few years.</p>
+            </div>
+            <div className="section-content">
+                <div className="tab-list" role="tablist" aria-label="Experience entries">
                         {exp_loc.map((location, index) => <button
                             key={location}
                             type="button"
                             onClick={() => setSelectedExp(index)}
                             id={location}
-                            className="px-5 m-2"
+                            className="tab-button"
+                            aria-pressed={selectedExp === index}
                         >{location}</button>)}
-                    </ul>
                 </div>
-                <div id="exp_out">
+                <div className="experience-output" id="exp_out">
                     {/* Show the entry selected by its matching button, including all supplied role and description text. */}
                     {selectedExp !== null && (() => {
                         const selected = exp[selectedExp]
@@ -56,17 +57,17 @@ function exp_sec(){
                         const descriptions = Array.isArray(selected.des) ? selected.des : [selected.des]
 
                         return (
-                            <div>
+                            <article className="experience-entry">
                                 <h2>{selected.name}</h2>
                                 {roles.map((role, index) => <h3 key={`${role}-${index}`}>{role}</h3>)}
                                 <p>{selected.time}</p>
                                 {descriptions.map((description, index) => <p key={`${selected.name}-description-${index}`}>{description}</p>)}
-                            </div>
+                            </article>
                         )
                     })()}
                 </div>
             </div>
-        </>
+        </section>
     )
 
 };
